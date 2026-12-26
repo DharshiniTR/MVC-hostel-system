@@ -7,12 +7,13 @@ class Student:
         self.roomno=roomno
 
 class Outpass:
-    def __init__(self,no,leave,returning):
+    def __init__(self,no,leave,returning,reason):
         self.no=no
     
         self.leave=leave
         self.returning=returning
         self.status="pending"
+        self.reason=reason
 
 
 

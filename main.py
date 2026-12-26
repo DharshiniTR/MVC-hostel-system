@@ -22,7 +22,8 @@ while True:
             stud_id=v.ask("enter stud id:")
             leave=v.ask("enter leave date in DD-MM-YYYY format:")
             returning=v.ask("enter return date in DD-MM-YYYY format:")
-            c.request(stud_id,leave,returning)
+            reason=v.ask("enter the reason for req outpass:")
+            c.request(stud_id,leave,returning,reason)
            
         elif st=="B":
             stud_id=v.ask("enter stud id to check status:")

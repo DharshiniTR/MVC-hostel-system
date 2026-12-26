@@ -31,7 +31,7 @@ class Controller:
 
 
 
-    def request(self,stud_id,leave,returning):
+    def request(self,stud_id,leave,returning,reason):
         if stud_id in self.requests:
             old=self.requests[stud_id]
             if old.status in ("pending","accepted"):
@@ -40,12 +40,16 @@ class Controller:
         if stud_id not in self.entry:
             self.view.show("student data not found")
             return
-        o=self.model.Outpass(stud_id,leave,returning)
+        if reason=="":
+            self.view.show("reason cannot be empty")
+            return
+        o=self.model.Outpass(stud_id,leave,returning,reason)
         self.requests[stud_id]=o
         self.view.show("outpass request sent")
 
     def approve(self,stud_id):
         o=self.requests[stud_id]
+        self.view.show(o.reason)
         if o.status!="pending":
             self.view.show("already checked")
             return
